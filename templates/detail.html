@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ game.name }} | GameVerse{% endblock %}
+
+{% block content %}
+<section class="detail-hero reveal">
+    <div class="detail-media">
+        <img src="{{ game.image_url }}" alt="Imagen de {{ game.name }}">
+    </div>
+    <div class="detail-copy">
+        <p class="eyebrow">{{ game.platform }} / {{ game.genre }}</p>
+        <h1>{{ game.name }}</h1>
+        <p>{{ game.description }}</p>
+        <div class="detail-actions">
+            <a class="button button-primary" href="{{ url_for('edit_game', game_id=game.id) }}">Editar</a>
+            <form method="post" action="{{ url_for('delete_game', game_id=game.id) }}" data-confirm="Eliminar {{ game.name }}?">
+                <button class="button button-danger" type="submit">Eliminar</button>
+            </form>
+            <a class="button button-secondary" href="{{ url_for('index') }}#catalogo">Regresar</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-block detail-grid reveal">
+    <article class="info-panel">
+        <h2>Informacion</h2>
+        <dl>
+            <div><dt>Plataforma</dt><dd>{{ game.platform }}</dd></div>
+            <div><dt>Genero</dt><dd>{{ game.genre }}</dd></div>
+            <div><dt>Desarrollador</dt><dd>{{ game.developer }}</dd></div>
+            <div><dt>Anio</dt><dd>{{ game.release_year }}</dd></div>
+            <div><dt>Calificacion</dt><dd>{{ "%.1f"|format(game.rating) }}/10</dd></div>
+        </dl>
+    </article>
+    <article class="video-panel">
+        <h2>Video</h2>
+        <div class="video-frame">
+            <iframe
+                src="{{ youtube_embed_url(game.video_url) }}"
+                title="Video de {{ game.name }}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+        </div>
+    </article>
+</section>
+{% endblock %}

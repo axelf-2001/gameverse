@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% set is_edit = mode == "edit" %}
+{% block title %}{{ "Editar" if is_edit else "Agregar" }} videojuego | GameVerse{% endblock %}
+
+{% block content %}
+<section class="form-hero reveal">
+    <p class="eyebrow">{{ "Edicion" if is_edit else "Nuevo registro" }}</p>
+    <h1>{{ "Editar videojuego" if is_edit else "Agregar videojuego" }}</h1>
+    <p>Completa la informacion del titulo, incluyendo imagen externa y video de YouTube.</p>
+</section>
+
+<section class="section-block reveal">
+    <form class="game-form" method="post" novalidate>
+        <div class="form-grid">
+            <label>
+                <span>Nombre</span>
+                <input type="text" name="name" value="{{ game.name or '' }}" required minlength="2">
+            </label>
+            <label>
+                <span>Plataforma</span>
+                <input type="text" name="platform" value="{{ game.platform or '' }}" required>
+            </label>
+            <label>
+                <span>Genero</span>
+                <input type="text" name="genre" value="{{ game.genre or '' }}" required>
+            </label>
+            <label>
+                <span>Desarrollador</span>
+                <input type="text" name="developer" value="{{ game.developer or '' }}" required>
+            </label>
+            <label>
+                <span>Anio de lanzamiento</span>
+                <input type="number" name="release_year" value="{{ game.release_year or '' }}" min="1950" max="2030" required>
+            </label>
+            <label>
+                <span>Calificacion</span>
+                <input type="number" name="rating" value="{{ game.rating or '' }}" min="0" max="10" step="0.1" required>
+            </label>
+            <label class="wide">
+                <span>Imagen (URL)</span>
+                <input type="url" name="image_url" value="{{ game.image_url or '' }}" placeholder="https://..." required>
+            </label>
+            <label class="wide">
+                <span>Video de YouTube (URL)</span>
+                <input type="url" name="video_url" value="{{ game.video_url or '' }}" placeholder="https://www.youtube.com/watch?v=..." required>
+            </label>
+            <label class="wide">
+                <span>Descripcion</span>
+                <textarea name="description" rows="6" required minlength="10">{{ game.description or '' }}</textarea>
+            </label>
+        </div>
+        <div class="form-actions">
+            <button class="button button-primary" type="submit">{{ "Guardar cambios" if is_edit else "Agregar videojuego" }}</button>
+            {% if is_edit %}
+                <a class="button button-secondary" href="{{ url_for('detail', game_id=game.id) }}">Cancelar</a>
+            {% else %}
+                <a class="button button-secondary" href="{{ url_for('index') }}#catalogo">Cancelar</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+{% endblock %}

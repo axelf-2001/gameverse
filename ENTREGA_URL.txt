@@ -1,0 +1,7 @@
+URL local:
+http://127.0.0.1:5000
+
+Comando de ejecucion:
+py app.py
+
+La aplicacion esta lista para subir a GitHub y desplegar en Render o Railway.

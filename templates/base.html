@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="GameVerse, sistema web para administrar videojuegos.">
+    <title>{% block title %}GameVerse{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav-shell" aria-label="Navegacion principal">
+            <a class="brand" href="{{ url_for('index') }}" aria-label="Ir al inicio de GameVerse">
+                <span class="brand-mark">GV</span>
+                <span>GameVerse</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}#catalogo">Catalogo</a>
+                <a href="{{ url_for('create_game') }}">Agregar</a>
+                <a href="#siguenos">Siguenos</a>
+                <button class="theme-toggle" type="button" aria-label="Cambiar modo de color">
+                    <span class="theme-icon">◐</span>
+                    <span class="theme-text">Modo</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <section class="flash-wrap" aria-label="Mensajes del sistema">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer" id="siguenos">
+        <div class="footer-grid">
+            <div>
+                <p class="eyebrow">GameVerse</p>
+                <h2>Administra tu biblioteca con una experiencia clara y moderna.</h2>
+            </div>
+            <div class="social-block">
+                <h3>Siguenos</h3>
+                <div class="social-links">
+                    <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+                </div>
+            </div>
+        </div>
+        <p class="footer-note">Aplicacion CRUD con Python, SQLite, HTML5, CSS3 y JavaScript.</p>
+    </footer>
+
+    <button class="back-to-top" type="button" aria-label="Volver arriba">↑</button>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
